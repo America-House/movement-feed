@@ -14,7 +14,7 @@ Public aggregate view-count feed for America.co. It holds only approved, public,
 
 ## Testing
 
-**Coverage (2026-11-19, `npm run test:coverage`, Node's built-in runner): 100% lines, functions and branches of the test file, which is the only JavaScript in the repo.** That number is not meaningful: the product is `feed.json`, data that no code in this repo reads, so a percentage cannot show how well it is checked. What matters is which rules the test enforces (fields the America.co site reads, unique source ids, public https URLs, and the observation checks in `test/feed.test.mjs`). CI fails if coverage drops below 100% and prints the report in the job summary.
+**Coverage (2026-11-19, `npm run test:coverage`, Node's built-in runner): 100% lines, functions and branches of the test file, which is the only JavaScript in the repo.** Coverage is reported in the CI job summary for visibility without blocking merges on percentage thresholds; what matters is that `test/feed.test.mjs` passes (fields the America.co site reads, unique source ids, public https URLs, and observation/secret checks).
 
 **Critical paths with no coverage:** auth, payments and data access do not exist here (public read-only JSON, no accounts, no secrets). The untested risks are in the consumers and the refresh job: the America.co site code that reads `feed.json` (see the america-co repo) and the automated refresh that commits to `main`, which this repo cannot test because its code lives elsewhere.
 
@@ -32,4 +32,4 @@ Static JSON, no dependencies. Node 24 (or any current Node with `node --test`).
 - Release: there is nothing to deploy. A commit on `main` is live immediately (raw GitHub URL), so use pull requests and never edit `main` by hand. The only direct commits are the automated feed refreshes.
 - CI: `.github/workflows/ci.yml` runs `npm test` on pull requests and on pushes to `main`. To make a failing CI block merges, an org owner must add a branch protection rule or ruleset (this repo is public, so rulesets are available on the Free plan).
 - End-to-end tests: not applicable (no frontend).
-- Owner/contact: America House (Clayton Cuteri, `@claytoncuteri`).
+- Owner/contact: America House maintainers.
